@@ -1,5 +1,7 @@
 # Seating processes on the divisors and multiples of 1..n
 
+Archived version: [doi:10.5281/zenodo.25810579](https://doi.org/10.5281/zenodo.25810579).
+
 People holding tickets `1, ..., n` enter a hall with seats `1, ..., n`, one at a time, and must take a free
 allowed seat whenever there is one; otherwise they go home.
 
