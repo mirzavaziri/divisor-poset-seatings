@@ -1,0 +1,96 @@
+
+== Final pictures and the definition (brute force over all partial injections)  (0.0 s)
+PASS  final states of the process = mappings satisfying the definition, both halls, n <= 6
+PASS  every final state satisfies the definition, both halls, n <= 20
+PASS  different runs give different final pictures, n <= 20
+
+== Structure: fixed points and divisor chains  (3.0 s)
+PASS  people outside = empty seats in every picture, n <= 20
+PASS  the identity is the only picture with nobody outside
+PASS  from each empty seat the arrows i -> sigma(i) run along a divisor chain to a person outside
+
+== Table of counts: theta_C(n), theta_T(n) and the core kappa(n)  (4.4 s)
+PASS  n= 1: theta_C, theta_T, kappa = (1, 1, 1)   [computed (1, 1, 1)]
+PASS  n= 2: theta_C, theta_T, kappa = (2, 2, 2)   [computed (2, 2, 2)]
+PASS  n= 3: theta_C, theta_T, kappa = (3, 3, 3)   [computed (3, 3, 3)]
+PASS  n= 4: theta_C, theta_T, kappa = (6, 6, 5)   [computed (6, 6, 5)]
+PASS  n= 5: theta_C, theta_T, kappa = (8, 8, 7)   [computed (8, 8, 7)]
+PASS  n= 6: theta_C, theta_T, kappa = (21, 19, 16)   [computed (21, 19, 16)]
+PASS  n= 7: theta_C, theta_T, kappa = (26, 24, 21)   [computed (26, 24, 21)]
+PASS  n= 8: theta_C, theta_T, kappa = (56, 52, 37)   [computed (56, 52, 37)]
+PASS  n= 9: theta_C, theta_T, kappa = (102, 91, 67)   [computed (102, 91, 67)]
+PASS  n=10: theta_C, theta_T, kappa = (246, 198, 144)   [computed (246, 198, 144)]
+PASS  n=11: theta_C, theta_T, kappa = (284, 236, 176)   [computed (284, 236, 176)]
+PASS  n=12: theta_C, theta_T, kappa = (851, 687, 451)   [computed (851, 687, 451)]
+PASS  n=13: theta_C, theta_T, kappa = (960, 792, 530)   [computed (960, 792, 530)]
+PASS  n=14: theta_C, theta_T, kappa = (2204, 1646, 1097)   [computed (2204, 1646, 1097)]
+PASS  n=15: theta_C, theta_T, kappa = (4587, 3337, 2319)   [computed (4587, 3337, 2319)]
+PASS  n=16: theta_C, theta_T, kappa = (10550, 7801, 4465)   [computed (10550, 7801, 4465)]
+PASS  n=17: theta_C, theta_T, kappa = (11580, 8785, 5094)   [computed (11580, 8785, 5094)]
+PASS  n=18: theta_C, theta_T, kappa = (32152, 22760, 11622)   [computed (32152, 22760, 11622)]
+PASS  n=19: theta_C, theta_T, kappa = (34982, 25266, 13067)   [computed (34982, 25266, 13067)]
+PASS  n=20: theta_C, theta_T, kappa = (94020, 65627, 29534)   [computed (94020, 65627, 29534)]
+
+== Almost full halls: psi, H, omega  (5.2 s)
+PASS  psi(n) = 2 H(n) for 2 <= n <= 64
+PASS  psi is not multiplicative: psi(6) = 6, psi(2) psi(3) = 4
+PASS  psi(p^a q^b) = 2^a sum_i C(b,i) C(a+i,i) = (2^a/a!) f^(a)(1), all p^a q^b <= 10368
+PASS  psi(p^a) = 2^a and psi(p^a q) = 2^a (a+2)
+PASS  the recursion psi(p^(a+1) m) = 2 psi(p^a m) + sum_{d|m, d<m} psi(p^(a+1) d), n < 300
+PASS  cinema pictures with 1..n-1 all seated: psi(n), n <= 20
+PASS  omega(n) = sum_{n/2 < b <= n} (psi(b) - 1) and its recursion, n <= 20
+PASS  omega(4), omega(5), omega(6) = 4, 5, 9   [[4, 5, 9]]
+PASS  the person outside an almost full cinema has a ticket above n/2
+PASS  the person outside an almost full theater is ticket 1
+PASS  theater pictures with at most one outside: sum_{m<=n} H(m) = 1 + (1/2) sum_{2<=m<=n} psi(m), n <= 20
+
+== Theater pictures with exactly two people outside  (9.2 s)
+PASS  the two people outside are 1 and a prime, n <= 20
+PASS  counts by enumeration, n <= 20   [[0, 0, 0, 1, 2, 9, 12, 28, 43, 69, 77, 159, 172, 223, 287, 427, 448, 662, 688, 939]]
+PASS  the structure theorem reproduces 0, 0, 0, 1, 2, 9, 12, 28, ..., 939 for n <= 20   [[0, 0, 0, 1, 2, 9, 12, 28, 43, 69, 77, 159, 172, 223, 287, 427, 448, 662, 688, 939]]
+PASS  every configuration of the structure theorem is a theater mapping (n <= 14)
+
+== The largest number of empty seats M_C(n), M_T(n)  (9.3 s)
+PASS  the dynamic programme agrees with enumeration (n <= 12) and returns a legal run reaching the maximum   [cinema 3 s, theater 26 s]
+PASS  M(n) for n = 1..30 is 0, 1, 1, 2, 2, 3, 3, 3, 4, 5, ... (both halls)
+PASS  M_C(n) = M_T(n) for n <= 30
+PASS  the prime bound floor((n - P(n) + 1)/2) holds for both halls, 2 <= n <= 40
+PASS  the bound is attained (theater) for every 2 <= n <= 38
+PASS  n = 39: the bound is 18 and M_T(39) = 17   [bound 18, M_T 17]
+
+== Tidying the theater into the core, and M_T <= M_C  (38.2 s)
+PASS  every theater picture, n <= 12, reaches the core by the moves, keeping the people outside   [449 moves in all]
+PASS  core = theater pictures with no tidy move (the condition for the core), n <= 20
+PASS  M_T(n) <= M_C(n), n <= 30
+
+== The cinema that cannot be tidied (n = 8) and the stuck counts  (39.1 s)
+PASS  the example is a cinema mapping, people 3, 6, 8 outside, seats 1, 2, 4 empty
+PASS  its inverse is not a theater mapping
+PASS  every single move of the example gives a seating that is not a cinema mapping
+PASS  stuck cinema mappings (no sequence of single moves through cinema mappings reaches the inverse of a core mapping), n = 8..16: [1, 0, 3, 3, 3, 3, 52, 73, 235]   [computed [1, 0, 3, 3, 3, 3, 52, 73, 235]]
+INFO  of these, the ones with no legal single move at all: [1, 0, 3, 3, 3, 3, 36, 51, 151]
+PASS  for n = 8 the core contains other mappings with three empty seats   [8 of them]
+
+== The total number of cinema mappings: N_d(n) and the exceptional mappings  (40.0 s)
+PASS  N_d(n) - E_d(n) <= theta_C(n-1) for every proper divisor d, n <= 18
+PASS  exceptional mappings only at n = 16: 32, all with d = 4 (n <= 18)   [{(16, 4): 32}]
+PASS  the largest N_d(16) over proper divisors is 4575, just below theta_C(15) = 4587   [N_d(16) for d = 1, 2, 4, 8: [471, 1146, 2380, 4575]]
+INFO  the value 4575 is N_8(16); N_4(16) = 2380 (d = 4 is the divisor with the exceptional mappings)
+PASS  N_d(n) <= theta_C(n-1) for every divisor d, n <= 16
+PASS  theta_C(n) <= tau(n) theta_C(n-1) for the table values, 2 <= n <= 20
+
+== Values the game uses (albums, levels)  (40.1 s)
+PASS  album cinema n=4, all pictures: 6   [computed 6]
+PASS  album theater n=4, all pictures: 6   [computed 6]
+PASS  album cinema n=6, all pictures: 21   [computed 21]
+PASS  album theater n=6, all pictures: 19   [computed 19]
+PASS  album cinema n=9, exactly one empty seat: 17   [computed 17]
+PASS  album theater n=9, at most one outside: 16   [computed 16]
+PASS  album theater n=10, distinct pairs outside: 3   [computed 3]
+PASS  theater n=10: the pairs outside are [(1, 2), (1, 3), (1, 5)], and 7 never appears
+PASS  theater maxima for 31 <= n <= 40 as stored in the game: [13, 14, 14, 15, 16, 16, 16, 17, 17, 18]   [computed [13, 14, 14, 15, 16, 16, 16, 17, 17, 18]]
+PASS  game levels n = [4, 6, 8, 10, 12, 15, 18, 21, 24, 30]: the star targets are M(n) = [2, 3, 3, 5, 5, 7, 8, 9, 10, 13]
+
+Not rerun here: the integer linear programming values (M(n) for 41 <= n <= 1600, the failures of the bound up to 100, and M_C = M_T for n <= 150).
+
+70 checks, 70 passed, 0 failed, 40 s

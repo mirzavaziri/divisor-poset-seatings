@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Seating processes on the divisors and multiples of 1..n: verification code"
+authors:
+  - family-names: Mirzavaziri
+    given-names: Madjid
+    affiliation: "Ferdowsi University of Mashhad"
+  - family-names: Yaqubi
+    given-names: Daniel
+    affiliation: "University of Torbat-e Jam"
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/mirzavaziri/divisor-poset-seatings"
+keywords:
+  - divisibility poset
+  - partial injections
+  - ordered factorizations
+  - parking problems
+  - enumeration

@@ -1,0 +1,12 @@
+{
+  "title": "Seating processes on the divisors and multiples of 1..n: verification code",
+  "upload_type": "software",
+  "version": "1.0",
+  "description": "People holding tickets 1..n enter a hall with seats 1..n and must take a free allowed seat if there is one: in the cinema they enter in increasing order and may sit on a multiple of their ticket, in the theater in decreasing order on a divisor. The script enumerates the final seatings, recomputes the numbers of cinema, theater and core seatings for n up to 20, the counts with one or two people outside (psi, ordered factorizations, the structure with ticket 1 and a prime outside), the exact largest number of empty seats by dynamic programming (both halls to n = 30, the theater to n = 40) against the prime bound, the tidy-up of theater seatings into the core, the stuck cinema seatings, and the exceptional mappings of the injection argument.",
+  "creators": [
+    {"name": "Mirzavaziri, Madjid", "affiliation": "Ferdowsi University of Mashhad"},
+    {"name": "Yaqubi, Daniel", "affiliation": "University of Torbat-e Jam"}
+  ],
+  "license": "MIT",
+  "keywords": ["divisibility poset", "partial injections", "ordered factorizations", "parking problems", "enumeration"]
+}
